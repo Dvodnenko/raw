@@ -1,4 +1,5 @@
 import argparse
+import shutil
 
 import jinja2
 
@@ -55,15 +56,16 @@ def handle_find_cmd(args: argparse.Namespace):
     }
 
     gen = interactor.find(cmd)
+    term_width = shutil.get_terminal_size().columns
     if sepby:
         first_entity = next(gen)
-        print(templates[first_entity.type].render(obj=first_entity))
+        print(templates[first_entity.type].render(obj=first_entity, width=term_width))
         last_value = getattr(first_entity, sepby)
         for obj in gen:
             if (new_value := getattr(obj, sepby)) != last_value:
                 print()
                 last_value = new_value
-            print(templates[obj.type].render(obj=obj))
+            print(templates[obj.type].render(obj=obj, width=term_width))
     else:
         for obj in gen:
-            print(templates[obj.type].render(obj=obj))
+            print(templates[obj.type].render(obj=obj, width=term_width))

@@ -1,4 +1,5 @@
 import argparse
+import shutil
 
 import jinja2
 
@@ -27,5 +28,6 @@ def handle_gas_cmd(args: argparse.Namespace):
     )
     template = env.from_string(config["output"]["formats"]["session"])
 
+    term_width = shutil.get_terminal_size().columns
     for obj in interactor.get_active_sessions(cmd):
-        print(template.render(obj=obj))
+        print(template.render(obj=obj, width=term_width))
