@@ -13,3 +13,10 @@ def init(url: str):
                 ended_at TIMESTAMP
             )
         """)
+
+def insert(url: str, session: dict):
+    query = """
+    INSERT INTO sessions (description, tags, started_at, ended_at) 
+    VALUES ($description, $tags, $started_at, $ended_at)"""
+    with duckdb.connect(url) as con:
+        con.execute(query, session)
