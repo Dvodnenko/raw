@@ -27,3 +27,9 @@ def find(url: str) -> list[dict]:
         cols = [d[0] for d in cur.description]
         dicts = [dict(zip(cols, row)) for row in cur.fetchall()]
     return dicts
+
+def edit(url: str, id: int, updates: dict):
+    set_clause = ", ".join(f"{col} = ${col}" for col in updates.keys())
+    query = f"UPDATE sessions SET {set_clause} WHERE id = $id"
+    with duckdb.connect(url) as con:
+        con.execute(query, {"id": id, **updates})
