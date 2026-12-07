@@ -14,7 +14,7 @@ def init(url: str):
             )
         """)
 
-def insert(url: str, session: dict):
+def add(url: str, session: dict):
     query = """
     INSERT INTO sessions (description, tags, started_at, ended_at) 
     VALUES ($description, $tags, $started_at, $ended_at)"""
@@ -33,3 +33,7 @@ def edit(url: str, id: int, updates: dict):
     query = f"UPDATE sessions SET {set_clause} WHERE id = $id"
     with duckdb.connect(url) as con:
         con.execute(query, {"id": id, **updates})
+
+def remove(url: str, id: int):
+    with duckdb.connect(url) as con:
+        con.execute("DELETE FROM sessions WHERE id = $id", {"id": id})
