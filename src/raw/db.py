@@ -20,3 +20,10 @@ def insert(url: str, session: dict):
     VALUES ($description, $tags, $started_at, $ended_at)"""
     with duckdb.connect(url) as con:
         con.execute(query, session)
+
+def find(url: str) -> list[dict]:
+    with duckdb.connect(url) as con:
+        cur = con.execute("SELECT * FROM sessions", None)
+        cols = [d[0] for d in cur.description]
+        dicts = [dict(zip(cols, row)) for row in cur.fetchall()]
+    return dicts
