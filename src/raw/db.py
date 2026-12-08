@@ -11,6 +11,7 @@ def init(url: str):
                 tags VARCHAR[],
                 start_time TIMESTAMP NOT NULL,
                 end_time TIMESTAMP,
+                duration INTERVAL GENERATED ALWAYS AS (end_time - start_time) VIRTUAL
             )
         """)
 
