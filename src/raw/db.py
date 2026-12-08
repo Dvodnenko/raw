@@ -9,15 +9,15 @@ def init(url: str):
                 id INTEGER PRIMARY KEY DEFAULT nextval('id_seq'),
                 description VARCHAR,
                 tags VARCHAR[],
-                started_at TIMESTAMP NOT NULL,
-                ended_at TIMESTAMP
+                start_time TIMESTAMP NOT NULL,
+                end_time TIMESTAMP,
             )
         """)
 
 def add(url: str, session: dict):
     query = """
-    INSERT INTO sessions (description, tags, started_at, ended_at) 
-    VALUES ($description, $tags, $started_at, $ended_at)"""
+    INSERT INTO sessions (description, tags, start_time, end_time) 
+    VALUES ($description, $tags, $start_time, $end_time)"""
     with duckdb.connect(url) as con:
         con.execute(query, session)
 

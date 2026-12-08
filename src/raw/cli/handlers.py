@@ -7,8 +7,8 @@ from .cmds import _Sentinel
 
 
 def format_session(s: dict):
-    start_time = s["started_at"].strftime("%a %b %d %H:%M")
-    f = f"#{s["id"]} {start_time} - {s["ended_at"].strftime("%H:%M") if s["ended_at"] else "now"}   {s["description"]}"
+    start_time = s["start_time"].strftime("%a %b %d %H:%M")
+    f = f"#{s["id"]} {start_time} - {s["end_time"].strftime("%H:%M") if s["end_time"] else "now"}   {s["description"]}"
     return f
 
 
@@ -16,8 +16,8 @@ def handle_start(args: argparse.Namespace):
     session = {
         "description": args.description,
         "tags": args.tags or [],
-        "started_at": args.started_at or datetime.now(),
-        "ended_at": args.ended_at,
+        "start_time": args.start_time or datetime.now(),
+        "end_time": args.end_time,
     }
     add(db_path, session)
 
@@ -27,7 +27,7 @@ def handle_find(args: argparse.Namespace):
         print(format_session(s)) 
 
 def handle_edit(args: argparse.Namespace):
-    valid_fields = ("description", "tags", "started_at", "ended_at")
+    valid_fields = ("description", "tags", "start_time", "end_time")
     updates = {k: v for k, v in args.__dict__.items() 
                if k in valid_fields and v is not _Sentinel}
     edit(db_path, args.id, updates)
