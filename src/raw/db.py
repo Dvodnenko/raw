@@ -22,10 +22,13 @@ def add(url: str, session: dict):
     with duckdb.connect(url) as con:
         con.execute(query, session)
 
-def find(url: str, filters: str) -> list[dict]:
+def find(url: str, filters: str, params: dict) -> list[dict]:
     query = "SELECT * FROM sessions"
     if filters:
         query += f" WHERE {filters}"
+    query += f" order by {params["orderby"]}"
+    if params.get("r"):
+        query += " desc"
     with duckdb.connect(url) as con:
         cur = con.execute(query, None)
         cols = [d[0] for d in cur.description]

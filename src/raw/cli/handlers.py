@@ -29,7 +29,14 @@ def handle_stop(args: argparse.Namespace):
     handle_edit(args)
 
 def handle_find(args: argparse.Namespace):
-    sessions = find(db_path, args.filters)
+    sessions = find(
+        db_path,
+        args.filters,
+        {
+            "orderby": args.orderby,
+            "r": args.r,
+        }
+    )
     for s in sessions:
         print(format_session(s)) 
 

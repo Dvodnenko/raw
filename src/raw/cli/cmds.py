@@ -26,6 +26,8 @@ def register_commands(subs: _SubParsersAction):
 
     find = subs.add_parser("find")
     find.add_argument("filters", nargs="?", default="")
+    find.add_argument("--orderby", default="id")
+    find.add_argument("-r", action="store_true")
 
     edit = subs.add_parser("edit")
     edit.add_argument("id", type=int)
