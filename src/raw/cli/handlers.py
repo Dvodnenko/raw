@@ -25,6 +25,9 @@ def handle_start(args: argparse.Namespace):
     }
     add(db_path, session)
 
+def handle_stop(args: argparse.Namespace):
+    handle_edit(args)
+
 def handle_find(args: argparse.Namespace):
     sessions = find(db_path, args.filters)
     for s in sessions:
