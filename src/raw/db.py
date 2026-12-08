@@ -21,9 +21,12 @@ def add(url: str, session: dict):
     with duckdb.connect(url) as con:
         con.execute(query, session)
 
-def find(url: str) -> list[dict]:
+def find(url: str, filters: str) -> list[dict]:
+    query = "SELECT * FROM sessions"
+    if filters:
+        query += f" WHERE {filters}"
     with duckdb.connect(url) as con:
-        cur = con.execute("SELECT * FROM sessions", None)
+        cur = con.execute(query, None)
         cols = [d[0] for d in cur.description]
         dicts = [dict(zip(cols, row)) for row in cur.fetchall()]
     return dicts
