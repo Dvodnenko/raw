@@ -1,0 +1,37 @@
+from argparse import _SubParsersAction
+
+from dateparser import parse
+
+
+def list_parser(l: str) -> list[str]:
+    return l.split(",")
+
+
+_Sentinel = object()
+
+def register_commands(subs: _SubParsersAction):
+    start = subs.add_parser("start")
+    start.add_argument("description")
+    start.add_argument("--tags", type=list_parser)
+    start.add_argument("--started_at", type=parse)
+    start.add_argument("--ended_at", type=parse)
+
+    stop = subs.add_parser("stop")
+    stop.add_argument("id", type=int)
+    stop.add_argument("--description")
+    stop.add_argument("--tags", type=list_parser)
+    stop.add_argument("--started_at", type=parse)
+    stop.add_argument("--ended_at", type=parse)
+
+    find = subs.add_parser("find")
+    find.add_argument("filters", nargs="?", default="")
+
+    edit = subs.add_parser("edit")
+    edit.add_argument("id", type=int)
+    edit.add_argument("--description", default=_Sentinel)
+    edit.add_argument("--tags", type=list_parser, default=_Sentinel)
+    edit.add_argument("--started_at", type=parse, default=_Sentinel)
+    edit.add_argument("--ended_at", type=parse, default=_Sentinel)
+
+    remove = subs.add_parser("remove", aliases=["rm"])
+    remove.add_argument("id", type=int)
