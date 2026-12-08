@@ -37,4 +37,4 @@ def register_commands(subs: _SubParsersAction):
     edit.add_argument("--end_time", type=parse, default=_Sentinel)
 
     remove = subs.add_parser("remove", aliases=["rm"])
-    remove.add_argument("id", type=int)
+    remove.add_argument("filters")

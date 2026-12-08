@@ -41,6 +41,6 @@ def edit(url: str, id: int, updates: dict):
     with duckdb.connect(url) as con:
         con.execute(query, {"id": id, **updates})
 
-def remove(url: str, id: int):
+def remove(url: str, filters: str):
     with duckdb.connect(url) as con:
-        con.execute("DELETE FROM sessions WHERE id = $id", {"id": id})
+        con.execute(f"DELETE FROM sessions WHERE {filters}")

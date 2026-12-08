@@ -47,4 +47,4 @@ def handle_edit(args: argparse.Namespace):
     edit(db_path, args.id, updates)
 
 def handle_remove(args: argparse.Namespace):
-    remove(db_path, args.id)
+    remove(db_path, args.filters)
