@@ -63,8 +63,5 @@ def edit(url: str, id: int, updates: dict):
 def remove(url: str, filters: str):
     with sqlite3.connect(
         url, detect_types=sqlite3.PARSE_DECLTYPES | sqlite3.PARSE_COLNAMES,
-    )as con:
+    ) as con:
         con.execute(f"DELETE FROM sessions WHERE {filters}")
-
-
-init("db.sqlite3")
