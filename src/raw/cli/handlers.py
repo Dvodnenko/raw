@@ -38,7 +38,7 @@ def handle_find(args: argparse.Namespace):
         }
     )
     for s in sessions:
-        print(format_session(s))
+        print(format_session(s)) 
 
 def handle_edit(args: argparse.Namespace):
     valid_fields = ("description", "tags", "start_time", "end_time")

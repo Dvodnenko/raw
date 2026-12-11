@@ -14,7 +14,7 @@ def register_commands(subs: _SubParsersAction):
     start = subs.add_parser("start")
     start.add_argument("description")
     start.add_argument("--tags", type=list_parser)
-    start.add_argument("--start_time", type=parse, default=datetime.now())
+    start.add_argument("--start_time", type=parse)
     start.add_argument("--end_time", type=parse)
 
     stop = subs.add_parser("stop")
