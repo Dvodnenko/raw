@@ -29,6 +29,10 @@ def register_commands(subs: _SubParsersAction):
     find.add_argument("--orderby", default="id")
     find.add_argument("-r", action="store_true")
 
+    stats = subs.add_parser("stats")
+    stats.add_argument("filters", nargs="?", default="")
+    stats.add_argument("--rankby", default="total_duration")
+
     edit = subs.add_parser("edit")
     edit.add_argument("id", type=int)
     edit.add_argument("--description", default=_Sentinel)
