@@ -51,6 +51,9 @@ def handle_stats(args: Namespace):
         con.execute(query)
         result = con.fetchall()
 
+    if len(result)-1 == 0:
+        return
+
     total_duration = timedelta()
     count = 0
 
