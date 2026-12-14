@@ -14,4 +14,4 @@ def handle_edit(args: Namespace):
     set_clause = ", ".join(f"{col} = ${col}" for col in updates.keys())
     query = f"UPDATE sessions SET {set_clause} WHERE id = $id"
     with connect(db_path) as con:
-        con.execute(query, {"id": id, **updates})
+        con.execute(query, {"id": args.id, **updates})
