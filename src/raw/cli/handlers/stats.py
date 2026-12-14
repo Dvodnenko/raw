@@ -51,21 +51,18 @@ def handle_stats(args: Namespace):
         con.execute(query)
         result = con.fetchall()
 
-    if len(result)-1 == 0:
-        return
-
     total_duration = timedelta()
     count = 0
 
-    longest_tag = max([len(r[0]) for r in result if r[0] != "__TOTAL"])
+    longest_tag = max([len(r[0]) for r in result if r[0] != "__TOTAL"] or [0])
 
     for i, r in enumerate(result):
         if r[0] == "__TOTAL":
-            total_duration = r[2]
+            total_duration = r[2] or 0
             count = r[1]
             continue
         tl = len(r[0])
         print(f"#{i+1} {bold(r[0])}{" "*(longest_tag-tl+1)}{format_duration(r[2])}, {r[1]} session{'s' if str(r[1])[-1] != '1' else ''}")
 
-    print()
-    print(f"total duration – {format_duration(total_duration)}, in {count} session{'s' if str(r[1])[-1] != '1' else ''}")
+    if count != 0: print()
+    print(f"total duration – {format_duration(total_duration)}, in {count} session{'s' if str(count)[-1] != '1' else ''}")
