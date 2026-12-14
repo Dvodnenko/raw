@@ -1,13 +1,31 @@
 from datetime import timedelta
 
 
-def format_timedelta(t: timedelta):
-    s = str(t)
-    return s[:s.rfind(":")]
+def format_duration(seconds: int | float | timedelta) -> str:
+    if isinstance(seconds, timedelta):
+        seconds = seconds.total_seconds()
+    
+    total_seconds = int(seconds)
+    if total_seconds == 0:
+        return "0s"
+
+    hours, remainder = divmod(total_seconds, 3600)
+    minutes, secs = divmod(remainder, 60)
+
+    parts = []
+    if hours:
+        parts.append(f"{hours}h")
+    if minutes:
+        parts.append(f"{minutes}m")
+    if secs:
+        parts.append(f"{secs}s")
+
+    return " ".join(parts)
+
 
 def format_session(s: dict):
     start_time = s["start_time"].strftime("%a %b %d %H:%M")
-    f = f"#{s["id"]} {start_time} - {s["end_time"].strftime("%H:%M") if s["end_time"] else "now"} {format_timedelta(s["duration"]) if s["duration"] else ''}  [{",".join(s["tags"])}] {s["description"]}"
+    f = f"#{s["id"]} {start_time} - {s["end_time"].strftime("%H:%M") if s["end_time"] else "now"} {format_duration(s["duration"]) if s["duration"] else ''}  [{",".join(s["tags"])}] {s["description"]}"
     return f
 
 def bold(text: str) -> str:
