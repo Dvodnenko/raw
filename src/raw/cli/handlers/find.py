@@ -10,7 +10,18 @@ from .formatting import format_session, format_duration
 def handle_find(args: Namespace):
     orderby = args.orderby or "start_time"
 
-    query = "SELECT * FROM sessions"
+    query = """
+        SELECT 
+            id,
+            description,
+            tags,
+            start_time,
+            end_time,
+            CASE
+                WHEN duration IS NULL THEN (now() - start_time)
+                ELSE duration
+            END AS duration
+        FROM sessions"""
     if args.filters:
         query += f" WHERE {args.filters}"
     query += f" ORDER BY {orderby}"

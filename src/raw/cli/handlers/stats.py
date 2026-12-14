@@ -15,8 +15,11 @@ def handle_stats(args: Namespace):
     query = f"""
         WITH filtered AS (
             SELECT 
-                duration,
-                CASE 
+                CASE
+                    WHEN end_time IS NULL THEN (now() - start_time)
+                    ELSE duration
+                END AS duration,
+                CASE
                     WHEN tags IS NULL OR len(tags) = 0 THEN ['untagged']
                     ELSE tags
                 END AS tags

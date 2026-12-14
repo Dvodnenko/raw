@@ -7,7 +7,7 @@ from ...config import db_path
 
 
 def handle_edit(args: Namespace):
-    if args.tags:
+    if args.tags is not _Sentinel:
         if "__TOTAL" in args.tags:
             print("forbidden tag: __TOTAL")
             exit(1)
