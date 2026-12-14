@@ -7,6 +7,10 @@ from ...config import db_path
 
 
 def handle_edit(args: Namespace):
+    if args.tags:
+        if "__TOTAL" in args.tags:
+            print("forbidden tag: __TOTAL")
+            exit(1)
     valid_fields = ("description", "tags", "start_time", "end_time")
     updates = {k: v for k, v in args.__dict__.items() 
                if k in valid_fields and v is not _Sentinel}

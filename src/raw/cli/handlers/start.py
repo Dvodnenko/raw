@@ -7,6 +7,11 @@ from ...config import db_path
 
 
 def handle_start(args: Namespace):
+    if args.tags:
+        if "__TOTAL" in args.tags:
+            print("forbidden tag: __TOTAL")
+            exit(1)
+
     session = {
         "description": args.description,
         "tags": args.tags or [],
