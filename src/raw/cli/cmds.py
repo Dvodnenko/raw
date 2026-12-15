@@ -42,3 +42,7 @@ def register_commands(subs: _SubParsersAction):
 
     remove = subs.add_parser("remove", aliases=["rm"])
     remove.add_argument("filters")
+
+    sql = subs.add_parser("sql")
+    sql.add_argument("sql")
+    sql.add_argument("-p", action="store_true")
