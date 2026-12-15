@@ -33,10 +33,12 @@ def register_commands(subs: _SubParsersAction):
     stats.add_argument("filters", nargs="?", default="")
     stats.add_argument("--rankby", default="total_duration")
 
-    edit = subs.add_parser("edit")
+    edit = subs.add_parser("edit", prefix_chars="-+")
     edit.add_argument("id", type=int)
     edit.add_argument("--description", default=_Sentinel)
-    edit.add_argument("--tags", type=list_parser, default=_Sentinel)
+    edit.add_argument("--tags", type=list_parser, default=[], dest="set_tags")
+    edit.add_argument("+tags", type=list_parser, default=[], dest="add_tags")
+    edit.add_argument("-tags", type=list_parser, default=[], dest="rm_tags")
     edit.add_argument("--start_time", type=parse, default=_Sentinel)
     edit.add_argument("--end_time", type=parse, default=_Sentinel)
 
