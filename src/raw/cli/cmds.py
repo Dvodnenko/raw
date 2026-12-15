@@ -17,12 +17,14 @@ def register_commands(subs: _SubParsersAction):
     start.add_argument("--start_time", type=parse)
     start.add_argument("--end_time", type=parse)
 
-    stop = subs.add_parser("stop")
+    stop = subs.add_parser("stop", prefix_chars="-+")
     stop.add_argument("id", type=int)
     stop.add_argument("--description", default=_Sentinel)
-    stop.add_argument("--tags", type=list_parser, default=_Sentinel)
+    stop.add_argument("--tags", type=list_parser, default=[], dest="set_tags")
+    stop.add_argument("+tags", type=list_parser, default=[], dest="add_tags")
+    stop.add_argument("-tags", type=list_parser, default=[], dest="rm_tags")
     stop.add_argument("--start_time", type=parse, default=_Sentinel)
-    stop.add_argument("--end_time", type=parse, default=datetime.now())
+    stop.add_argument("--end_time", type=parse, default=_Sentinel)
 
     find = subs.add_parser("find")
     find.add_argument("filters", nargs="?", default="")
