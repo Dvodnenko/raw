@@ -1,5 +1,7 @@
 import argparse
 
+from ..config import db_path
+from ..db import init
 from .cmds import register_commands
 from .handlers import HANDLERS
 
@@ -10,6 +12,7 @@ register_commands(subs)
 
 
 def main():
+    init(db_path, True)
     args = parser.parse_args()
     handler = HANDLERS[args.command]
     handler(args)
