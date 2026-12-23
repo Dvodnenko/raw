@@ -1,11 +1,18 @@
 from argparse import _SubParsersAction
-from datetime import datetime
 
 from dateparser import parse
 
 
 def list_parser(l: str) -> list[str]:
     return l.split(",")
+
+def parse_filters(raw_filters: str):
+    islist = True
+    for symbol in raw_filters:
+        if not (symbol.isdigit() or symbol == ","):
+            islist = False
+
+    return f"id IN ({raw_filters})" if islist else raw_filters
 
 
 _Sentinel = object()
@@ -18,7 +25,7 @@ def register_commands(subs: _SubParsersAction):
     start.add_argument("--end_time", type=parse)
 
     stop = subs.add_parser("stop", prefix_chars="-+")
-    stop.add_argument("id", type=int)
+    stop.add_argument("filters", type=parse_filters)
     stop.add_argument("--description", default=_Sentinel)
     stop.add_argument("--tags", type=list_parser, default=[], dest="set_tags")
     stop.add_argument("+tags", type=list_parser, default=[], dest="add_tags")
@@ -36,7 +43,7 @@ def register_commands(subs: _SubParsersAction):
     stats.add_argument("--rankby", default="total_duration")
 
     edit = subs.add_parser("edit", prefix_chars="-+")
-    edit.add_argument("filters")
+    edit.add_argument("filters", type=parse_filters)
     edit.add_argument("--description", default=_Sentinel)
     edit.add_argument("--tags", type=list_parser, default=[], dest="set_tags")
     edit.add_argument("+tags", type=list_parser, default=[], dest="add_tags")
@@ -45,7 +52,7 @@ def register_commands(subs: _SubParsersAction):
     edit.add_argument("--end_time", type=parse, default=_Sentinel)
 
     remove = subs.add_parser("remove", aliases=["rm"])
-    remove.add_argument("filters")
+    remove.add_argument("filters", type=parse_filters)
 
     sql = subs.add_parser("sql")
     sql.add_argument("sql")
