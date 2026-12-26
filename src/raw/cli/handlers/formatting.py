@@ -30,7 +30,10 @@ def format_session(s: dict):
     else:
         end_time = "\033[1;42m now \033[0m"
 
-    f = f"#{s["id"]} {start_time} - {end_time} {format_duration(s["duration"])} [{",".join(s["tags"])}] {s["description"]}"
+    duration = " " + format_duration(s["duration"])
+    duration += " "*(12-len(duration))
+
+    f = f"#{s["id"]} {start_time} - {end_time} {duration} [{",".join(s["tags"])}] {s["description"]}"
     return f
 
 def bold(text: str) -> str:
