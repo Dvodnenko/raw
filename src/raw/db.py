@@ -16,6 +16,7 @@ def init(url: str, verbose: bool = False):
                 tags VARCHAR[],
                 start_time TIMESTAMP NOT NULL,
                 end_time TIMESTAMP,
+                embedding FLOAT[384],
                 duration INTERVAL GENERATED ALWAYS AS (end_time - start_time) VIRTUAL
             )
         """)

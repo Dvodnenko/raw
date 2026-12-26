@@ -37,7 +37,7 @@ def handle_find(args: Namespace):
     for s in dicts:
         total_duration += s["duration"]
         count += 1
-        print(format_session(s)) 
+        print(format_session(s))
 
     if count != 0: print()
     print(f"total duration – {format_duration(total_duration)}, in {count} session{'s' if str(count)[-1] != '1' else ''}")

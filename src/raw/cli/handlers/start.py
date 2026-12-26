@@ -7,6 +7,7 @@ from ...config import db_path
 
 
 def handle_start(args: Namespace):
+
     if args.tags:
         if "__TOTAL" in args.tags:
             print("forbidden tag: __TOTAL")
@@ -20,7 +21,10 @@ def handle_start(args: Namespace):
     }
 
     query = """
-    INSERT INTO sessions (description, tags, start_time, end_time) 
-    VALUES ($description, $tags, $start_time, $end_time)"""
+    INSERT INTO sessions (description, tags, start_time, end_time, embedding) 
+    VALUES ($description, $tags, $start_time, $end_time, embed_session($tags, $description))"""
+
+    from ...embed import register_embed_function
     with connect(db_path) as con:
+        register_embed_function(con)
         con.execute(query, session)
