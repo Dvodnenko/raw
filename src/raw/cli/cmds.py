@@ -35,11 +35,15 @@ def register_commands(subs: _SubParsersAction):
 
     find = subs.add_parser("find")
     find.add_argument("filters", nargs="?", default="")
+    find.add_argument("--vs", nargs="?", default="")
+    find.add_argument("--cst", type=float, default=.7)
     find.add_argument("--orderby", default="id")
     find.add_argument("-r", action="store_true")
 
     stats = subs.add_parser("stats")
     stats.add_argument("filters", nargs="?", default="")
+    stats.add_argument("--vs", nargs="?", default="")
+    stats.add_argument("--cst", type=float, default=.7)
     stats.add_argument("--rankby", default="total_duration")
 
     edit = subs.add_parser("edit", prefix_chars="-+")
