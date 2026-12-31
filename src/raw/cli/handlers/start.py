@@ -24,4 +24,11 @@ def handle_start(args: Namespace):
     INSERT INTO sessions (description, summary, tags, start_time, end_time) 
     VALUES ($description, $summary, $tags, $start_time, $end_time)"""
     with connect(db_path) as con:
-        con.execute(query, session)
+        cur = con.execute("SELECT id, description FROM sessions WHERE end_time IS NULL")
+        active = cur.fetchone()
+        if active:
+            print("active session already exists: #{}: {}".format(*active))
+        if not active:
+            con.execute(query, session)
+    if active:
+        exit(1)
