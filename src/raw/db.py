@@ -13,6 +13,7 @@ def init(url: str, verbose: bool = False):
             CREATE TABLE IF NOT EXISTS sessions (
                 id INTEGER PRIMARY KEY DEFAULT nextval('id_seq'),
                 description VARCHAR,
+                summary VARCHAR,
                 tags VARCHAR[],
                 start_time TIMESTAMP NOT NULL,
                 end_time TIMESTAMP,

@@ -34,6 +34,8 @@ def format_session(s: dict):
     duration += " "*(12-len(duration))
 
     f = f"#{s["id"]} {start_time} - {end_time} {duration} [{",".join(s["tags"])}] {s["description"]}"
+    if s.get("summary"):
+        f += f"\n    {s["summary"]}"
     return f
 
 def bold(text: str) -> str:

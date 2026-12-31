@@ -11,7 +11,7 @@ def handle_edit(args: Namespace):
         print("cannot pass both --tags and +tags/-tags")
         exit(1)
 
-    valid_fields = ("description", "start_time", "end_time")
+    valid_fields = ("description", "summary", "start_time", "end_time")
     updates = {k: v for k, v in args.__dict__.items() 
                if k in valid_fields and v is not _Sentinel}
     if args.set_tags:

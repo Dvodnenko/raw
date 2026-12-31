@@ -14,6 +14,7 @@ def handle_find(args: Namespace):
         SELECT 
             id,
             description,
+            summary,
             tags,
             start_time,
             end_time,

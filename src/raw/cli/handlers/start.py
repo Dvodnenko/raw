@@ -14,13 +14,14 @@ def handle_start(args: Namespace):
 
     session = {
         "description": args.description,
-        "tags": args.tags or [],
-        "start_time": args.start_time or datetime.now(),
+        "summary": args.summary,
+        "tags": args.tags,
+        "start_time": args.start_time,
         "end_time": args.end_time,
     }
 
     query = """
-    INSERT INTO sessions (description, tags, start_time, end_time) 
-    VALUES ($description, $tags, $start_time, $end_time)"""
+    INSERT INTO sessions (description, summary, tags, start_time, end_time) 
+    VALUES ($description, $summary, $tags, $start_time, $end_time)"""
     with connect(db_path) as con:
         con.execute(query, session)
